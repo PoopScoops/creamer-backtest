@@ -32,4 +32,12 @@ python test_all.py
 ```
 
 ## Status
-Data download in progress. No results yet.
+Data: MNQ, 2026-07-01 to 2026-12-11 (118 weekdays).
+
+First result (`run_study.py`, parameters set before looking at data): **0 trades** at the strict settings, and 0 trades at each of three pre-declared looser settings. This is not evidence for or against the strategy; the rules as coded almost never trigger.
+
+Candidate funnel at strict settings (1575 five-minute bars checked): wick 513, strongly negative delta 33, POC at extreme 12, reversal bar 12, seller failure 6, Fib zone 0.
+
+Known miscalibration: `max_risk_pts=40` is below the median 5m bar range (63 points) on this data, so it blocks every candidate. With that cap removed and the value/POC/Fib gates also dropped, there are 3 trades (1 small win, 2 losses), which is noise.
+
+His reported 1-2 trades per day does not match roughly 0 per day here, so this translation of his process is probably too narrow.
