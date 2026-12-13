@@ -1,0 +1,7 @@
+data/
+*.parquet
+*.log
+trades_out.csv
+__pycache__/
+.env
+*.key
