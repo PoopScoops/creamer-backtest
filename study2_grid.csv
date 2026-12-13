@@ -1,0 +1,13 @@
+swing,regime,z,dev_n,dev_win,dev_avgR,dev_PF,dev_sumR,test_n,test_win,test_avgR,test_PF,test_sumR
+zigzag,on,0.5,2,1.0,0.145,inf,0.29,0,,,,0.0
+zigzag,on,1.0,1,1.0,0.13,inf,0.13,0,,,,0.0
+zigzag,off,0.5,2,1.0,0.145,inf,0.29,1,0.0,-1.004,0.0,-1.0
+zigzag,off,1.0,1,1.0,0.13,inf,0.13,0,,,,0.0
+overnight,on,0.5,1,1.0,0.16,inf,0.16,0,,,,0.0
+overnight,on,1.0,0,,,,0.0,0,,,,0.0
+overnight,off,0.5,3,0.667,0.082,1.47,0.25,0,,,,0.0
+overnight,off,1.0,0,,,,0.0,0,,,,0.0
+prior_rth,on,0.5,0,,,,0.0,0,,,,0.0
+prior_rth,on,1.0,0,,,,0.0,0,,,,0.0
+prior_rth,off,0.5,1,0.0,-1.009,0.0,-1.01,0,,,,0.0
+prior_rth,off,1.0,1,0.0,-1.009,0.0,-1.01,0,,,,0.0
