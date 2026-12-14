@@ -50,7 +50,7 @@ def signals(fam, m, vol, j, j0, ctx, q):
         return l[j], None
     return None
 
-def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0):
+def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0, nextopen=False):
     out=[]
     for dd in days:
         reg=dd["regime"]; sides=[]
@@ -79,6 +79,9 @@ def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0)
                     if not sg: continue
                     stop=sg[0]-0.5-wide*(m["h"][j]-sg[0]); e=m["c"][j]; r=e-stop
                     if r<q.get("minrisk",8) or r>q.get("maxrisk",120): continue
+                    if nextopen:
+                        e=m["o"][j+1]; r=e-stop
+                        if r<=2: continue
                     tg=e+rr*r
                     if sg[1] is not None and q.get("poc_t"): 
                         if sg[1]>e and (sg[1]-e)/r>=1.0: tg=sg[1]

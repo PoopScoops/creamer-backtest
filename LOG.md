@@ -17,3 +17,4 @@
 - 21:10 Permutation (shuffle delta within day, rerun 40-config dd_strong grid, 149 perms): perm best-of-grid median +.39 p95 +.68; real best +.71 -> p=.033; mean-over-configs real +.42 vs perm median +.24 -> p=.113. Takeaway: part of edge is price pattern (bull reversal bar at k-bar low, vol>=20k); delta strength adds the rest, borderline significant after selection.
 - Walk-forward re-selection (expanding, picks from grid): 4 folds OOS n=32 avgR +.45 CI[-.08,1.02]; 6 folds n=32 +.32 CI[-.2,.86]. Positive, CI includes 0 (small n).
 - 21:20 FROZEN_RULES v2 written (dd_strong). Frozen-at-40% spec k5 z.5 rr3 -> rest n=46 avgR +.74 PF 2.7.
+- 21:35 Stress: delta RMS window 30-200 -> avgR +.45..+.54 (n 78-82); entering at NEXT bar open instead of signal close: rr2 +.51 PF 2.2, rr3 +.71 PF 2.6. Avg risk 54 pts (median 49) = ~$100/MNQ contract. 0.7 trades/day.
