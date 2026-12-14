@@ -10,3 +10,13 @@ Each work block: read CHARTER.md and LOG.md, do the next experiments, append res
 ## Update 21:20
 Candidate found: see FROZEN_RULES.md (dd_strong). Remaining work blocks: (1) stress tests: delta RMS window 40/78/120, entry-at-next-open, 2-tick slippage on stop, time-of-day halves;
 (2) combine with GEX-proxy (low prior-day range) and Creamer location filters ONLY as reported add-ons, no re-tuning; (3) write forward-test script for new days. No Databento spend without AB's OK.
+
+## SUCCESS DEFINITION (set 20:40, before further testing) - ALL on data not used for selection
+1 net avgR>=+0.15 after costs AND still >0 with +1pt extra slippage; PF>=1.3
+2 >=60 OOS trades; day-bootstrap 95% CI lower bound >0
+3 >=3 of 4 chronological blocks positive; no month >40% of total profit; not driven by one trade
+4 selection-adjusted p<0.05 (permutation/shuffle test over every config tried)
+5 null versions (wrong-way, random timing) lose or ~0
+6 positive when entering next-bar open; >=0.3 trades/day; sane max drawdown/losing streak
+7 plateau: neighboring settings also work
+Rules: NO Databento spend (credit cap is final). Find free data elsewhere (GitHub/PyPI allowlisted; no Yahoo).
