@@ -10,3 +10,7 @@
 - 20:15 Block4 exit variants on delta_div k5 (BE, trails, wider stops, rr2-6, long/short): avgR +.15..+.31 in all; Q1 (Jul-Aug) negative in every variant (-.13..-.36), Q2-Q4 positive in all. Both sides positive (long +.155, short +.17 at rr2). Edge not exit-specific.
 - Q1 vs rest: no simple regime explanation (vol/drift differ but Q4 high-vol & -drift is positive). Q1 weakness unexplained.
 - Best so far: rr3 + 25% wider stop: n=106 avgR +.31 PF 1.66 (chosen post hoc; treat as optimistic). Still below 'found' bar (test n>=60 impossible on 116d).
+- 20:45 Block5-7 NEW LEAD "dd_strong": MNQ 5m, 09:30-11:00, bar makes new k-bar low, closes up, delta >= z*RMS(delta,78 bars), vol>=20k; stop bar low -0.5; target 2R; max2/day.
+  Plateau (not spike): k 3-6 x z .25-.75 all positive on dev AND test (+.2..+.9R). Center k5 z.5 rr2: n=80 win 52% avgR +.49 PF 2.17 sumR 39; quarters +.05,+1.04,+.63,+.49; every month >0; shorts +.66 longs +.38.
+  Cost +4pt/trade still +.40R. Day bootstrap 95% CI [+.18,+.82], P(<=0)=.1%. Nulls: wrong-way -.16R, strong-delta-not-at-low -.04R, plain new-low bull bar +.06R.
+  Caveat: ~900 configs tried overall; k=8 fails on test (-.05). Permutation test (shuffle delta within day, rerun grid) running -> perm.py.

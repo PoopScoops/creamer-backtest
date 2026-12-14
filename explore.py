@@ -34,6 +34,20 @@ def signals(fam, m, vol, j, j0, ctx, q):
         if not bull or j-q["k"]<j0: return None
         if l[j]>np.min(l[max(j0,j-q["k"]):j]): return None
         return l[j], None
+    if fam=="cd_div":          # new k-bar low while net delta over window is positive, bullish bar
+        if not bull or j-q["k"]<j0: return None
+        if l[j]>np.min(l[max(j0,j-q["k"]):j]): return None
+        if np.sum(d[max(j0,j-q["k"]):j+1])<=q.get("cdmin",0)*s[j]: return None
+        return l[j], None
+    if fam=="dd_nobull":       # delta_div without requiring close>open (delta>0 only)
+        if d[j]<=0 or j-q["k"]<j0: return None
+        if l[j]>np.min(l[max(j0,j-q["k"]):j]): return None
+        return l[j], None
+    if fam=="dd_strong":       # delta_div with delta above z*rms
+        if not bull or j-q["k"]<j0: return None
+        if l[j]>np.min(l[max(j0,j-q["k"]):j]): return None
+        if d[j]<q["z"]*s[j]: return None
+        return l[j], None
     return None
 
 def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0):
