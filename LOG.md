@@ -14,3 +14,5 @@
   Plateau (not spike): k 3-6 x z .25-.75 all positive on dev AND test (+.2..+.9R). Center k5 z.5 rr2: n=80 win 52% avgR +.49 PF 2.17 sumR 39; quarters +.05,+1.04,+.63,+.49; every month >0; shorts +.66 longs +.38.
   Cost +4pt/trade still +.40R. Day bootstrap 95% CI [+.18,+.82], P(<=0)=.1%. Nulls: wrong-way -.16R, strong-delta-not-at-low -.04R, plain new-low bull bar +.06R.
   Caveat: ~900 configs tried overall; k=8 fails on test (-.05). Permutation test (shuffle delta within day, rerun grid) running -> perm.py.
+- 21:10 Permutation (shuffle delta within day, rerun 40-config dd_strong grid, 149 perms): perm best-of-grid median +.39 p95 +.68; real best +.71 -> p=.033; mean-over-configs real +.42 vs perm median +.24 -> p=.113. Takeaway: part of edge is price pattern (bull reversal bar at k-bar low, vol>=20k); delta strength adds the rest, borderline significant after selection.
+- Walk-forward re-selection (expanding, picks from grid): 4 folds OOS n=32 avgR +.45 CI[-.08,1.02]; 6 folds n=32 +.32 CI[-.2,.86]. Positive, CI includes 0 (small n).
