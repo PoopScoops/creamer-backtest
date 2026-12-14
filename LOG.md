@@ -19,3 +19,8 @@
 - 21:20 FROZEN_RULES v2 written (dd_strong). Frozen-at-40% spec k5 z.5 rr3 -> rest n=46 avgR +.74 PF 2.7.
 - 21:35 Stress: delta RMS window 30-200 -> avgR +.45..+.54 (n 78-82); entering at NEXT bar open instead of signal close: rr2 +.51 PF 2.2, rr3 +.71 PF 2.6. Avg risk 54 pts (median 49) = ~$100/MNQ contract. 0.7 trades/day.
 - 21:50 Tried to buy older (June 2026) unseen days: priced free via get_cost. Trades-only 90min costs $0.4-0.9/day; $3 buys 4 days, ~2 usable after delta-RMS warm-up. Not worth it; NOT purchased. More unseen data needs more Databento credit (~$0.55/day avg) or forward time. fetch_oos.py ready (no key in file).
+- 22:10 FREE DATA SEARCH: GitHub search empty; huggingface/kaggle/stooq/nasdaq-data blocked by proxy; zenodo/HF hits were equities IEX / BTC only. No free NQ tick/delta source reachable.
+- Delta PROXY from 1m bars (sum of volume*sign(close-open) per 5m bar): corr .77 with true tick delta (2124 bars).
+- Proxy-delta dd_strong in tuned AM window (09:30-11:00): k5 z.5 n=87 avgR +.05 PF 1.08 (true delta: +.49). z.25 +.13, z.75 +.18. => most of the edge lives in TRUE tick delta, proxy loses it.
+- Same rule on unseen time windows w/ proxy delta: 11:00-13:00 avgR -.12..-.32 (n 41-74); 13:00-16:00 -.03..-.28; all after 11:00 -.12..-.22 (n 63-103). Consistent with Creamer's own 'edge decays after first 90 min' but gives NO support for the setup.
+- Success definition (items 2,4) NOT met; candidate not confirmed. Blocker: need more true-delta days (MNQ 5m footprint w/ delta) from a non-Databento source (e.g., AB's charting platform export), or more credit.
