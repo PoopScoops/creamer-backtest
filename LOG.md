@@ -18,3 +18,4 @@
 - Walk-forward re-selection (expanding, picks from grid): 4 folds OOS n=32 avgR +.45 CI[-.08,1.02]; 6 folds n=32 +.32 CI[-.2,.86]. Positive, CI includes 0 (small n).
 - 21:20 FROZEN_RULES v2 written (dd_strong). Frozen-at-40% spec k5 z.5 rr3 -> rest n=46 avgR +.74 PF 2.7.
 - 21:35 Stress: delta RMS window 30-200 -> avgR +.45..+.54 (n 78-82); entering at NEXT bar open instead of signal close: rr2 +.51 PF 2.2, rr3 +.71 PF 2.6. Avg risk 54 pts (median 49) = ~$100/MNQ contract. 0.7 trades/day.
+- 21:50 Tried to buy older (June 2026) unseen days: priced free via get_cost. Trades-only 90min costs $0.4-0.9/day; $3 buys 4 days, ~2 usable after delta-RMS warm-up. Not worth it; NOT purchased. More unseen data needs more Databento credit (~$0.55/day avg) or forward time. fetch_oos.py ready (no key in file).
