@@ -50,7 +50,7 @@ def signals(fam, m, vol, j, j0, ctx, q):
         return l[j], None
     return None
 
-def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0, nextopen=False):
+def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0, nextopen=False, cost=0.5):
     out=[]
     for dd in days:
         reg=dd["regime"]; sides=[]
@@ -71,7 +71,7 @@ def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0,
                 elif be and hh>=pos["e"]+pos["r"]: pos["st"]=max(pos["st"],pos["e"])
                 if px is None and trail>0 and hh>=pos["e"]+pos["r"]: pos["st"]=max(pos["st"],hh-trail*pos["r"])
                 if px is not None:
-                    r=(px-pos["e"]-0.5)/pos["r"]; out.append(dict(date=dd["date"],side=pos["s"],r=r,risk=pos["r"]))
+                    r=(px-pos["e"]-cost)/pos["r"]; out.append(dict(date=dd["date"],side=pos["s"],r=r,risk=pos["r"]))
                     cnt+=1; cons=cons+1 if r<-0.05 else 0; pos=None
             if not pos and cnt<2 and cons<2 and j<n-1:
                 for s in sides:
