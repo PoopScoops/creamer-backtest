@@ -36,7 +36,7 @@ def signals(fam, m, vol, j, j0, ctx, q):
         return l[j], None
     return None
 
-def run(days, fam, q, rr, be, sgnside="both", regime="off"):
+def run(days, fam, q, rr, be, sgnside="both", regime="off", trail=0.0, wide=0.0):
     out=[]
     for dd in days:
         reg=dd["regime"]; sides=[]
@@ -55,6 +55,7 @@ def run(days, fam, q, rr, be, sgnside="both", regime="off"):
                 elif hh>=pos["tg"]: px=pos["tg"]
                 elif j==n-1: px=cc
                 elif be and hh>=pos["e"]+pos["r"]: pos["st"]=max(pos["st"],pos["e"])
+                if px is None and trail>0 and hh>=pos["e"]+pos["r"]: pos["st"]=max(pos["st"],hh-trail*pos["r"])
                 if px is not None:
                     r=(px-pos["e"]-0.5)/pos["r"]; out.append(dict(date=dd["date"],side=pos["s"],r=r,risk=pos["r"]))
                     cnt+=1; cons=cons+1 if r<-0.05 else 0; pos=None
@@ -62,7 +63,7 @@ def run(days, fam, q, rr, be, sgnside="both", regime="off"):
                 for s in sides:
                     m,vol=V[s]; sg=signals(fam,m,vol,j,j0,ctx[s],q)
                     if not sg: continue
-                    stop=sg[0]-0.5; e=m["c"][j]; r=e-stop
+                    stop=sg[0]-0.5-wide*(m["h"][j]-sg[0]); e=m["c"][j]; r=e-stop
                     if r<q.get("minrisk",8) or r>q.get("maxrisk",120): continue
                     tg=e+rr*r
                     if sg[1] is not None and q.get("poc_t"): 

@@ -7,3 +7,6 @@
 - Vol-regime proxy: delta_div better when prior-day range low (+.40 vs +.06, n~35 per bucket; within noise). Consistent with 'positive gamma dampens' idea, unproven.
 - Walk-forward selection (expanding, 4 folds, grid k/rr/BE): pooled OOS n=38 avgR +.146 win .37. Positive, small, not significant.
 - STATUS: nothing meets 'found' bar (needs test n>=60). Sample limit (116 days) is binding. Still candidate: delta_div k5-6 rr2.
+- 20:15 Block4 exit variants on delta_div k5 (BE, trails, wider stops, rr2-6, long/short): avgR +.15..+.31 in all; Q1 (Jul-Aug) negative in every variant (-.13..-.36), Q2-Q4 positive in all. Both sides positive (long +.155, short +.17 at rr2). Edge not exit-specific.
+- Q1 vs rest: no simple regime explanation (vol/drift differ but Q4 high-vol & -drift is positive). Q1 weakness unexplained.
+- Best so far: rr3 + 25% wider stop: n=106 avgR +.31 PF 1.66 (chosen post hoc; treat as optimistic). Still below 'found' bar (test n>=60 impossible on 116d).
