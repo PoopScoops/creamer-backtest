@@ -43,6 +43,17 @@ def signals(fam, m, vol, j, j0, ctx, q):
         if d[j]<=0 or j-q["k"]<j0: return None
         if l[j]>np.min(l[max(j0,j-q["k"]):j]): return None
         return l[j], None
+    if fam=="mom":             # continuation: bullish bar closes at new k-bar high with strong buyer delta
+        if not bull or j-q["k"]<j0: return None
+        if c[j]<np.max(h[max(j0,j-q["k"]):j]): return None
+        if d[j]<q["z"]*s[j]: return None
+        return l[j], None
+    if fam=="absorb2":         # strong sell-delta bar at new low that closes in upper half (absorbed); next bar bullish, delta>0, closes above A high
+        a=j-1
+        if a-q["k"]<j0 or not (c[j]>o[j] and d[j]>0 and c[j]>h[a]): return None
+        if d[a]>-q["z"]*s[a] or l[a]>np.min(l[max(j0,a-q["k"]):a]): return None
+        if c[a]<l[a]+0.5*(h[a]-l[a]): return None
+        return min(l[a],l[j]), None
     if fam=="dd_strong":       # delta_div with delta above z*rms
         if not bull or j-q["k"]<j0: return None
         if l[j]>np.min(l[max(j0,j-q["k"]):j]): return None
