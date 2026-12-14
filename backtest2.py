@@ -59,6 +59,9 @@ class P2:
     max_trades: int = 2               # his
     max_consec_losses: int = 2        # his
     cost_pts: float = 0.5             # assumption: round-trip slippage + fees
+    require_fib: bool = True
+    rr_fixed: float = 0.0             # >0: fixed R target instead of swing/POC targets
+    trail_r: float = 0.0              # >0: after +1R trail stop to (high - trail_r*risk)
 
 
 # ----------------------------------------------------------------------------- data
@@ -190,14 +193,17 @@ def _detect(m, vol, j, j0, i_on, ctx, p: P2):
         if p.require_discount and not (l[a] < thr):
             continue
         FUN["A_in_discount"] += 1
-        leg = _leg(h, l, a, p, i_on)
-        if leg is None:
-            continue
-        lo, hi = leg
-        R = h[hi] - l[lo]
-        lvl_hi, lvl_lo = h[hi] - p.fib_lo * R, h[hi] - p.fib_hi * R
-        if not (l[a] <= lvl_hi) or np.min(c[a:j + 1]) < lvl_lo:
-            continue
+        hi = None
+        if p.require_fib or p.rr_fixed <= 0:
+            leg = _leg(h, l, a, p, i_on)
+            if leg is None and p.require_fib:
+                continue
+            if leg is not None:
+                lo, hi = leg
+                R = h[hi] - l[lo]
+                lvl_hi, lvl_lo = h[hi] - p.fib_lo * R, h[hi] - p.fib_hi * R
+                if p.require_fib and (not (l[a] <= lvl_hi) or np.min(c[a:j + 1]) < lvl_lo):
+                    continue
         FUN["A_in_fib_zone"] += 1
         b = next((x for x in range(a + 1, j) if c[x] > o[x] and (d[x] > 0 or not p.require_delta_flip)), None)
         if b is None:
@@ -211,7 +217,10 @@ def _detect(m, vol, j, j0, i_on, ctx, p: P2):
         risk = entry - stop
         if risk <= 0:
             continue
-        cands = [float(h[hi])] + list(ctx["targets"])
+        if p.rr_fixed > 0:
+            FUN["target_ok"] += 1
+            return dict(entry=entry, stop=stop, target=entry + p.rr_fixed * risk, risk=risk)
+        cands = ([float(h[hi])] if hi is not None else []) + list(ctx["targets"])
         ok = [x for x in cands if x > entry and (x - entry) / risk >= p.min_rr]
         if not ok:
             continue
@@ -267,6 +276,8 @@ def run_config(days: list, p: P2) -> pd.DataFrame:
                     px, why = c, "time"
                 elif h >= pos["entry"] + p.be_after_r * pos["risk"]:
                     pos["stop"] = max(pos["stop"], pos["entry"])
+                    if p.trail_r > 0:
+                        pos["stop"] = max(pos["stop"], h - p.trail_r * pos["risk"])
                 if px is not None:
                     net = (px - pos["entry"] - p.cost_pts) / pos["risk"]
                     out.append(dict(date=dd["date"], side="long" if s == 1 else "short",
