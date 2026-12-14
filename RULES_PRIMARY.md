@@ -23,3 +23,9 @@ Sources: [A] "How Absorption Actually Works on a Footprint Chart" (bXNlCwsit80);
 | DarkPool Decoder zone | NO - proprietary indicator |
 | Asia-range extension (AVR+) | partly (overnight bars available; his exact calc unknown) |
 | Discretion: "significant" swings, skipping chop, size by ATR | NO - not mechanizable without inventing thresholds |
+
+## Stacked imbalances (Creamer, video 2Ol9UzGh5mQ, his words)
+- Imbalance = diagonal bid-vs-ask comparison (bid on one row vs ask on row above), 400% (4x) filter. Stacked = consecutive levels in one candle (examples 4-5 levels).
+- Read only after the candle closes (mid-candle imbalances can disappear). Not a trade by itself: needs location + confirmation; shows aggression, not who wins.
+- Uses: (1) confirm aggression; (2) revisit zone as support/resistance (not always); (3) gap quality: low-volume node + stacked imbalances = real fair value gap; (4) failed aggression (imbalances light up, no price progress, dominance flips) = absorption.
+- Testability: needs per-price-level bid/ask volume (footprint cells). We stored only 5m bar totals, so NOT testable on current data. Needs tick data on those days; Databento credit spent, NinjaTrader replay dropped by user.
